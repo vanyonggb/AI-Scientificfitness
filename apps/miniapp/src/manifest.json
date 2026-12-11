@@ -1,0 +1,24 @@
+{
+  "name": "SciFit 科学健身",
+  "appid": "__UNI__SCIFIT01",
+  "description": "循证科学健身与 RAG Agent 智能教练小程序",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "mp-weixin": {
+    "appid": "",
+    "setting": {
+      "urlCheck": false,
+      "es6": true,
+      "minified": true
+    },
+    "usingComponents": true
+  },
+  "h5": {
+    "title": "SciFit 科学健身",
+    "router": {
+      "mode": "hash"
+    }
+  },
+  "vueVersion": "3"
+}

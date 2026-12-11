@@ -1,0 +1,12 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.db
+.pytest_cache/
+apps/api/.env
+
+# Node / uni-app
+node_modules/
+apps/miniapp/dist/
+*.log

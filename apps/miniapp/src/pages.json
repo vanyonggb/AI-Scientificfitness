@@ -1,0 +1,128 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "SciFit 科学健身",
+        "navigationBarBackgroundColor": "#EDE9FE",
+        "navigationBarTextStyle": "black"
+      }
+    },
+    {
+      "path": "pages/plans/index",
+      "style": {
+        "navigationBarTitleText": "动一动 · 科学训练"
+      }
+    },
+    {
+      "path": "pages/coach/index",
+      "style": {
+        "navigationBarTitleText": "AI 科学教练"
+      }
+    },
+    {
+      "path": "pages/mine/index",
+      "style": {
+        "navigationBarTitleText": "我的",
+        "navigationBarBackgroundColor": "#F5F7FA",
+        "navigationBarTextStyle": "black"
+      }
+    },
+    {
+      "path": "pages/analytics/index",
+      "style": {
+        "navigationBarTitleText": "科学数据看板"
+      }
+    },
+    {
+      "path": "pages/workout/index",
+      "style": {
+        "navigationBarTitleText": "训练记录器"
+      }
+    },
+    {
+      "path": "pages/profile/index",
+      "style": {
+        "navigationBarTitleText": "科学身体档案"
+      }
+    },
+    {
+      "path": "pages/plan-gen/index",
+      "style": {
+        "navigationBarTitleText": "AI 智能计划生成器"
+      }
+    },
+    {
+      "path": "pages/health-report/index",
+      "style": {
+        "navigationBarTitleText": "身体状态周报"
+      }
+    },
+    {
+      "path": "pages/running-coach/index",
+      "style": {
+        "navigationBarTitleText": "AI 实时语音陪跑"
+      }
+    },
+    {
+      "path": "pages/food-vision/index",
+      "style": {
+        "navigationBarTitleText": "AI 饮食拍照分析"
+      }
+    },
+    {
+      "path": "pages/form-check/index",
+      "style": {
+        "navigationBarTitleText": "AI 视觉动作纠错"
+      }
+    },
+    {
+      "path": "pages/community/index",
+      "style": {
+        "navigationBarTitleText": "线上挑战赛与打卡"
+      }
+    },
+    {
+      "path": "pages/commerce/index",
+      "style": {
+        "navigationBarTitleText": "运动装备 & AI会员"
+      }
+    }
+  ],
+  "tabBar": {
+    "color": "#9CA3AF",
+    "selectedColor": "#6C5CE7",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/plans/index",
+        "text": "动一动"
+      },
+      {
+        "pagePath": "pages/coach/index",
+        "text": "AI教练"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "SciFit 科学健身",
+    "navigationBarBackgroundColor": "#F5F7FA",
+    "backgroundColor": "#F5F7FA",
+    "usingComponents": {
+      "van-button": "/wxcomponents/vant/button/index",
+      "van-cell": "/wxcomponents/vant/cell/index",
+      "van-cell-group": "/wxcomponents/vant/cell-group/index",
+      "van-tag": "/wxcomponents/vant/tag/index"
+    }
+  }
+}
