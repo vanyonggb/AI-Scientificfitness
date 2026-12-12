@@ -22,6 +22,7 @@ class SplitRecommendation(BaseModel):
 
 class UserProfileUpdate(BaseModel):
     nickname: str | None = None
+    avatar_url: str | None = None
     gender: str | None = Field(default=None, pattern="^(male|female)$")
     age: int | None = Field(default=None, ge=14, le=90)
     height_cm: float | None = Field(default=None, ge=120, le=230)
@@ -41,6 +42,7 @@ class UserProfileOut(BaseModel):
     id: int
     openid: str
     nickname: str
+    avatar_url: str = ""
     gender: str
     age: int
     height_cm: float

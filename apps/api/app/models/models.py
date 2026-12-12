@@ -26,6 +26,7 @@ class UserProfile(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
     openid: Mapped[str] = mapped_column(String(64), unique=True, index=True, default="demo-user")
     nickname: Mapped[str] = mapped_column(String(64), default="科学健身者")
+    avatar_url: Mapped[str] = mapped_column(String(512), default="")
     gender: Mapped[str] = mapped_column(String(16), default="male")  # male | female
     age: Mapped[int] = mapped_column(Integer, default=26)
     height_cm: Mapped[float] = mapped_column(Float, default=175.0)
@@ -197,3 +198,40 @@ class CoachMessage(Base):
     tool_calls: Mapped[list[dict]] = mapped_column(JSON, default=list)
     plan_draft: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class WorkoutPlaylist(Base):
+    __tablename__ = "workout_playlists"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("user_profiles.id"), index=True)
+    platform: Mapped[str] = mapped_column(String(32), default="qq_music")  # qq_music | netease | kugou | kuwo | apple | other
+    title: Mapped[str] = mapped_column(String(128))
+    share_url: Mapped[str] = mapped_column(String(512), default="")
+    scene: Mapped[str] = mapped_column(String(32), default="strength")  # strength | running | hiit | yoga
+    bpm_tag: Mapped[str] = mapped_column(String(32), default="130-150 BPM")
+    notes: Mapped[str] = mapped_column(String(256), default="")
+    is_default: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+    tracks: Mapped[list[PlaylistTrack]] = relationship(
+        "PlaylistTrack",
+        back_populates="playlist",
+        cascade="all, delete-orphan",
+        order_by="PlaylistTrack.id",
+    )
+
+
+class PlaylistTrack(Base):
+    __tablename__ = "playlist_tracks"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    playlist_id: Mapped[int] = mapped_column(ForeignKey("workout_playlists.id"), index=True)
+    title: Mapped[str] = mapped_column(String(128))
+    artist: Mapped[str] = mapped_column(String(64), default="本地导入")
+    audio_url: Mapped[str] = mapped_column(String(512))
+    duration_seconds: Mapped[int] = mapped_column(Integer, default=16)
+    source_type: Mapped[str] = mapped_column(String(24), default="upload")  # upload | direct_url | builtin
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+    playlist: Mapped[WorkoutPlaylist] = relationship("WorkoutPlaylist", back_populates="tracks")

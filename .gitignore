@@ -5,6 +5,7 @@ __pycache__/
 *.db
 .pytest_cache/
 apps/api/.env
+apps/api/uploads/
 
 # Node / uni-app
 node_modules/

@@ -28,6 +28,14 @@ def init_db() -> None:
         with engine.begin() as conn:
             conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
     Base.metadata.create_all(bind=engine)
+    # Safe additive migration for existing SQLite/PG databases
+    with engine.begin() as conn:
+        if engine.dialect.name == "sqlite":
+            cols = [row[1] for row in conn.execute(text("PRAGMA table_info(user_profiles)")).fetchall()]
+            if cols and "avatar_url" not in cols:
+                conn.execute(text("ALTER TABLE user_profiles ADD COLUMN avatar_url VARCHAR(512) DEFAULT ''"))
+        elif engine.dialect.name == "postgresql":
+            conn.execute(text("ALTER TABLE user_profiles ADD COLUMN IF NOT EXISTS avatar_url VARCHAR(512) DEFAULT ''"))
 
 
 def get_db() -> Generator[Session, None, None]:

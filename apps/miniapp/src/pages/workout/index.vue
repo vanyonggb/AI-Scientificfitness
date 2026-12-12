@@ -16,6 +16,22 @@
       </view>
     </view>
 
+    <!-- Active Workout Music Playlist Strip (Direct Play/Pause/Next) -->
+    <view class="card music-strip">
+      <view style="flex: 1;" @click="openPlaylists">
+        <view class="music-title">
+          🎵 {{ player.currentTrack ? player.currentTrack.title : (activePlaylist?.title || '绑定你的训练战歌') }}
+        </view>
+        <view class="sub-text">
+          {{ player.isPlaying ? '正在播放 · 点击歌名切歌单' : (activePlaylist ? `${activePlaylist.bpm_tag} · 点右侧立即开播` : '点击上传本地 MP3 歌单') }}
+        </view>
+      </view>
+      <view style="display: flex; gap: 10rpx; align-items: center;">
+        <view class="badge" @click="toggleWorkoutMusic">{{ player.isPlaying ? '⏸ 暂停' : '▶ 播放' }}</view>
+        <view v-if="player.currentTrack" class="badge" @click="player.next()">⏭</view>
+      </view>
+    </view>
+
     <!-- Exercise Cards -->
     <view v-for="(ex, exIdx) in workoutExercises" :key="ex.exercise_id" class="card">
       <view class="row-between">
@@ -83,13 +99,16 @@ import { computed, onUnmounted, ref } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { api } from '@/api/client'
 import { useFitnessStore } from '@/stores/fitness'
+import { usePlayerStore } from '@/stores/player'
 
 const store = useFitnessStore()
+const player = usePlayerStore()
 const sessionId = ref<number | null>(null)
 const elapsedSeconds = ref(0)
 const restSecondsLeft = ref(0)
 const prCount = ref(0)
 const workoutExercises = ref<any[]>([])
+const activePlaylist = ref<any>(null)
 
 let mainTimer: ReturnType<typeof setInterval> | null = null
 
@@ -110,6 +129,9 @@ const totalVolume = computed(() => {
 })
 
 onLoad(async () => {
+  api.listPlaylists().then((pls: any[]) => {
+    activePlaylist.value = pls.find((p) => p.is_default) || pls[0] || null
+  }).catch(() => {})
   const activeDay = store.activeDayForWorkout
   if (!activeDay) {
     uni.showToast({ title: '未选择训练日', icon: 'none' })
@@ -216,6 +238,20 @@ function adjustRest(delta: number) {
   restSecondsLeft.value = Math.max(0, restSecondsLeft.value + delta)
 }
 
+function openPlaylists() {
+  uni.navigateTo({ url: '/pages/playlists/index' })
+}
+
+function toggleWorkoutMusic() {
+  if (player.currentTrack) {
+    player.togglePlay()
+  } else if (activePlaylist.value) {
+    player.playPlaylist(activePlaylist.value, 0)
+  } else {
+    openPlaylists()
+  }
+}
+
 async function finishWorkout() {
   if (sessionId.value) {
     try {
@@ -244,6 +280,18 @@ async function finishWorkout() {
   display: flex;
   justify-content: space-around;
   text-align: center;
+}
+.music-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  padding: 20rpx 24rpx;
+}
+.music-title {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #1f2937;
 }
 .stat-col {
   display: flex;

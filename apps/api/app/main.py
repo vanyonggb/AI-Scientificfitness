@@ -1,9 +1,12 @@
 from contextlib import asynccontextmanager
+from pathlib import Path
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from app.api.v1.ai_suite import router as ai_suite_router
 from app.api.v1.router import router as v1_router
+from app.api.v1.user_social import router as user_social_router
 from app.core.config import get_settings
 from app.core.database import SessionLocal, init_db
 from app.services.seed_service import seed_all
@@ -40,6 +43,11 @@ app.add_middleware(
 
 app.include_router(v1_router)
 app.include_router(ai_suite_router)
+app.include_router(user_social_router)
+
+UPLOADS_ROOT = Path(__file__).resolve().parent.parent / "uploads"
+UPLOADS_ROOT.mkdir(parents=True, exist_ok=True)
+app.mount("/uploads", StaticFiles(directory=str(UPLOADS_ROOT)), name="uploads")
 
 
 @app.get("/health", tags=["System"])

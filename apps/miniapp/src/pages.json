@@ -87,6 +87,18 @@
       "style": {
         "navigationBarTitleText": "运动装备 & AI会员"
       }
+    },
+    {
+      "path": "pages/playlists/index",
+      "style": {
+        "navigationBarTitleText": "我的运动歌单"
+      }
+    },
+    {
+      "path": "pages/playlist-detail/index",
+      "style": {
+        "navigationBarTitleText": "歌单详情与播放"
+      }
     }
   ],
   "tabBar": {

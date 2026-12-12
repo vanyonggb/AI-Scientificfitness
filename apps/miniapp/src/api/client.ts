@@ -84,4 +84,60 @@ export const api = {
   getMembershipScenes: () => request('/api/v1/ai/commerce/membership-scenes', 'GET'),
   getMembershipPopup: (scene: string) =>
     request(`/api/v1/ai/commerce/membership-popup?scene=${scene}`, 'GET'),
+
+  // Auth, Avatar & Workout Playlists
+  wechatLogin: (payload: { code: string; nickname?: string; avatar_url?: string }) =>
+    request('/api/v1/auth/wechat-login', 'POST', payload),
+  uploadAvatar: (filePath: string): Promise<{ avatar_url: string; nickname: string }> =>
+    new Promise((resolve, reject) => {
+      uni.uploadFile({
+        url: `${getApiBaseUrl()}/api/v1/profile/avatar`,
+        filePath,
+        name: 'file',
+        success: (res) => {
+          if (res.statusCode >= 200 && res.statusCode < 300) {
+            try {
+              resolve(JSON.parse(res.data))
+            } catch {
+              reject(new Error('Invalid upload response'))
+            }
+          } else {
+            reject(new Error(`Upload HTTP ${res.statusCode}`))
+          }
+        },
+        fail: (err) => reject(err),
+      })
+    }),
+  listPlaylists: (scene?: string) =>
+    request(`/api/v1/playlists${scene ? `?scene=${scene}` : ''}`, 'GET'),
+  getPlaylistDetail: (id: number) => request(`/api/v1/playlists/${id}`, 'GET'),
+  createPlaylist: (payload: any) => request('/api/v1/playlists', 'POST', payload),
+  updatePlaylist: (id: number, payload: { title: string }) =>
+    request(`/api/v1/playlists/${id}`, 'PUT', payload),
+  setDefaultPlaylist: (id: number) => request(`/api/v1/playlists/${id}/default`, 'POST'),
+  deletePlaylist: (id: number) => request(`/api/v1/playlists/${id}`, 'DELETE'),
+  addTrackByUrl: (playlistId: number, payload: { title: string; artist?: string; audio_url: string }) =>
+    request(`/api/v1/playlists/${playlistId}/tracks`, 'POST', payload),
+  deleteTrack: (trackId: number) => request(`/api/v1/playlists/tracks/${trackId}`, 'DELETE'),
+  uploadTrackFile: (playlistId: number, filePath: string, title = '', artist = '本地上传'): Promise<any> =>
+    new Promise((resolve, reject) => {
+      uni.uploadFile({
+        url: `${getApiBaseUrl()}/api/v1/playlists/${playlistId}/tracks/upload`,
+        filePath,
+        name: 'file',
+        formData: { title, artist },
+        success: (res) => {
+          if (res.statusCode >= 200 && res.statusCode < 300) {
+            try {
+              resolve(JSON.parse(res.data))
+            } catch {
+              reject(new Error('Invalid track upload response'))
+            }
+          } else {
+            reject(new Error(`HTTP ${res.statusCode}: ${res.data}`))
+          }
+        },
+        fail: (err) => reject(err),
+      })
+    }),
 }

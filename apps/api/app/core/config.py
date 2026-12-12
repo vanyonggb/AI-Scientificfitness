@@ -17,6 +17,10 @@ class Settings(BaseSettings):
     embedding_model: str = ""
     embedding_dim: int = 1536
 
+    # Optional WeChat Mini-Program AppID & Secret for production jscode2session
+    wechat_appid: str = ""
+    wechat_secret: str = ""
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

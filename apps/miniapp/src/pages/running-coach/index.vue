@@ -24,12 +24,28 @@
       </view>
       <view class="spoken-text">“{{ seg.text }}”</view>
     </view>
+
+    <!-- Running BGM Playlist Card (Playable) -->
+    <view class="card bgm-card">
+      <view style="flex: 1;" @click="goPlaylists">
+        <view class="bgm-title">
+          🎵 {{ player.currentTrack ? player.currentTrack.title : (runPlaylist?.title || '180BPM 跑步歌单') }}
+        </view>
+        <view class="sub-text">
+          {{ player.isPlaying ? '正在陪跑播放 · 点击管理歌单' : '点击右侧直接播放内置/本地上传歌曲' }}
+        </view>
+      </view>
+      <view class="badge" @click="toggleRunMusic">{{ player.isPlaying ? '⏸ 暂停' : '▶ 播放' }}</view>
+    </view>
   </view>
 </template>
 
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
 import { api } from '@/api/client'
+import { usePlayerStore } from '@/stores/player'
+
+const player = usePlayerStore()
 
 const form = reactive({
   km: 3,
@@ -38,6 +54,25 @@ const form = reactive({
   status: '呼吸急促',
 })
 const cue = ref<any>(null)
+const runPlaylist = ref<any>(null)
+
+api.listPlaylists('running').then((pls: any[]) => {
+  runPlaylist.value = pls[0] || null
+}).catch(() => {})
+
+function goPlaylists() {
+  uni.navigateTo({ url: '/pages/playlists/index' })
+}
+
+function toggleRunMusic() {
+  if (player.currentTrack) {
+    player.togglePlay()
+  } else if (runPlaylist.value) {
+    player.playPlaylist(runPlaylist.value, 0)
+  } else {
+    goPlaylists()
+  }
+}
 
 async function generateCue() {
   cue.value = await api.generateRunningCue(form)
@@ -66,8 +101,10 @@ generateCue()
 .form-row { display: flex; gap: 12rpx; margin-bottom: 14rpx; }
 .field { flex: 1; }
 .label { display: block; font-size: 22rpx; color: #94a3b8; margin-bottom: 8rpx; }
-.inp { background: #0f172a; border: 1px solid rgba(148,163,184,0.25); border-radius: 12rpx; padding: 12rpx 14rpx; color: #fff; }
+.inp { background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 14rpx; padding: 12rpx 14rpx; color: #111827; }
 .btn-row { display: flex; gap: 14rpx; align-items: center; }
 .row-between { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12rpx; }
-.spoken-text { font-size: 32rpx; font-weight: 700; color: #f8fafc; line-height: 1.6; }
+.spoken-text { font-size: 30rpx; font-weight: 700; color: #1f2937; line-height: 1.6; }
+.bgm-card { display: flex; justify-content: space-between; align-items: center; gap: 16rpx; }
+.bgm-title { font-size: 26rpx; font-weight: 700; color: #111827; margin-bottom: 4rpx; }
 </style>
