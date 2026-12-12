@@ -3,15 +3,15 @@
     {
       "path": "pages/index/index",
       "style": {
-        "navigationBarTitleText": "SciFit 科学健身",
-        "navigationBarBackgroundColor": "#EDE9FE",
+        "navigationBarTitleText": "SciFit",
+        "navigationBarBackgroundColor": "#F5F5F7",
         "navigationBarTextStyle": "black"
       }
     },
     {
       "path": "pages/plans/index",
       "style": {
-        "navigationBarTitleText": "动一动 · 科学训练"
+        "navigationBarTitleText": "训练计划"
       }
     },
     {
@@ -24,14 +24,14 @@
       "path": "pages/mine/index",
       "style": {
         "navigationBarTitleText": "我的",
-        "navigationBarBackgroundColor": "#F5F7FA",
+        "navigationBarBackgroundColor": "#F5F5F7",
         "navigationBarTextStyle": "black"
       }
     },
     {
       "path": "pages/analytics/index",
       "style": {
-        "navigationBarTitleText": "科学数据看板"
+        "navigationBarTitleText": "数据看板"
       }
     },
     {
@@ -43,13 +43,13 @@
     {
       "path": "pages/profile/index",
       "style": {
-        "navigationBarTitleText": "科学身体档案"
+        "navigationBarTitleText": "身体档案"
       }
     },
     {
       "path": "pages/plan-gen/index",
       "style": {
-        "navigationBarTitleText": "AI 智能计划生成器"
+        "navigationBarTitleText": "AI 智能计划"
       }
     },
     {
@@ -61,59 +61,65 @@
     {
       "path": "pages/running-coach/index",
       "style": {
-        "navigationBarTitleText": "AI 实时语音陪跑"
+        "navigationBarTitleText": "AI 语音陪跑"
       }
     },
     {
       "path": "pages/food-vision/index",
       "style": {
-        "navigationBarTitleText": "AI 饮食拍照分析"
+        "navigationBarTitleText": "AI 饮食分析"
       }
     },
     {
       "path": "pages/form-check/index",
       "style": {
-        "navigationBarTitleText": "AI 视觉动作纠错"
+        "navigationBarTitleText": "AI 动作纠错"
       }
     },
     {
       "path": "pages/community/index",
       "style": {
-        "navigationBarTitleText": "线上挑战赛与打卡"
+        "navigationBarTitleText": "线上挑战赛"
       }
     },
     {
       "path": "pages/commerce/index",
       "style": {
-        "navigationBarTitleText": "运动装备 & AI会员"
+        "navigationBarTitleText": "装备与会员"
       }
     },
     {
       "path": "pages/playlists/index",
       "style": {
-        "navigationBarTitleText": "我的运动歌单"
+        "navigationBarTitleText": "运动歌单"
       }
     },
     {
       "path": "pages/playlist-detail/index",
       "style": {
-        "navigationBarTitleText": "歌单详情与播放"
+        "navigationBarTitleText": "歌单详情"
+      }
+    },
+    {
+      "path": "pages/exercise-detail/index",
+      "style": {
+        "navigationBarTitleText": "动作拆解"
       }
     }
   ],
   "tabBar": {
-    "color": "#9CA3AF",
-    "selectedColor": "#6C5CE7",
+    "color": "#86868B",
+    "selectedColor": "#2454D6",
     "backgroundColor": "#FFFFFF",
     "borderStyle": "white",
     "list": [
       {
         "pagePath": "pages/index/index",
-        "text": "首页"
+        "text": "概览"
       },
       {
         "pagePath": "pages/plans/index",
-        "text": "动一动"
+        "text": "训练"
       },
       {
         "pagePath": "pages/coach/index",
@@ -127,9 +133,9 @@
   },
   "globalStyle": {
     "navigationBarTextStyle": "black",
-    "navigationBarTitleText": "SciFit 科学健身",
-    "navigationBarBackgroundColor": "#F5F7FA",
-    "backgroundColor": "#F5F7FA",
+    "navigationBarTitleText": "SciFit",
+    "navigationBarBackgroundColor": "#F5F5F7",
+    "backgroundColor": "#F5F5F7",
     "usingComponents": {
       "van-button": "/wxcomponents/vant/button/index",
       "van-cell": "/wxcomponents/vant/cell/index",

@@ -12,52 +12,103 @@ onLaunch(() => {
 /* #endif */
 
 page {
-  background-color: #f5f7fa;
-  color: #1f2937;
-  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  background-color: #f5f5f7;
+  color: #1d1d1f;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', sans-serif;
   font-size: 28rpx;
-  line-height: 1.5;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
 
-  /* Vant Weapp 清爽紫绿浅色主题变量 */
-  --button-primary-background-color: #6c5ce7;
-  --button-primary-border-color: #6c5ce7;
+  /* Apple / Bento Minimalist Design Tokens + Vant Weapp Overrides */
+  --bg-canvas: #f5f5f7;
+  --bg-card: #ffffff;
+  --text-primary: #1d1d1f;
+  --text-secondary: #86868b;
+  --accent-blue: #2454d6;
+  --accent-soft: rgba(36, 84, 214, 0.08);
+  --track-gray: #e8e8ed;
+
+  --button-primary-background-color: #2454d6;
+  --button-primary-border-color: #2454d6;
   --button-default-background-color: #ffffff;
-  --button-default-border-color: #e5e7eb;
-  --button-default-color: #374151;
+  --button-default-border-color: rgba(0, 0, 0, 0.08);
+  --button-default-color: #1d1d1f;
   --cell-background-color: #ffffff;
-  --cell-active-color: #f3f4f6;
-  --cell-text-color: #1f2937;
-  --cell-label-color: #6b7280;
-  --cell-value-color: #10b981;
-  --cell-border-color: #f1f5f9;
+  --cell-active-color: #f5f5f7;
+  --cell-text-color: #1d1d1f;
+  --cell-label-color: #86868b;
+  --cell-value-color: #2454d6;
+  --cell-border-color: rgba(0, 0, 0, 0.05);
   --cell-group-background-color: #ffffff;
 }
 
 .page-wrap {
-  padding: 24rpx 28rpx 120rpx;
+  padding: 24rpx 28rpx 140rpx;
   min-height: 100vh;
   box-sizing: border-box;
-  background: linear-gradient(180deg, #ede9fe 0%, #f5f7fa 240rpx, #f5f7fa 100%);
+  background-color: #f5f5f7;
 }
 
-.card {
+/* Core Bento Card Token */
+.card,
+.bento-card {
   background: #ffffff;
-  border-radius: 28rpx;
-  padding: 28rpx;
+  border-radius: 44rpx;
+  padding: 30rpx;
   margin-bottom: 24rpx;
-  box-shadow: 0 8rpx 28rpx rgba(15, 23, 42, 0.04);
+  border: 1rpx solid rgba(0, 0, 0, 0.04);
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.03);
+  box-sizing: border-box;
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24rpx;
+}
+
+.bento-grid .bento-card {
+  margin-bottom: 0;
+}
+
+.span-2 {
+  grid-column: span 2;
+}
+
+.row-span-2 {
+  grid-row: span 2;
+}
+
+.page-heading {
+  font-size: 52rpx;
+  font-weight: 700;
+  color: #1d1d1f;
+  letter-spacing: -1rpx;
+  line-height: 1.15;
 }
 
 .card-title {
-  font-size: 32rpx;
+  font-size: 30rpx;
   font-weight: 700;
-  color: #111827;
-  margin-bottom: 16rpx;
+  color: #1d1d1f;
+  letter-spacing: -0.4rpx;
+  margin-bottom: 14rpx;
 }
 
+.metric-num {
+  font-size: 56rpx;
+  font-weight: 700;
+  color: #1d1d1f;
+  letter-spacing: -1.5rpx;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.micro-label,
 .sub-text {
-  color: #6b7280;
-  font-size: 24rpx;
+  color: #86868b;
+  font-size: 23rpx;
+  font-weight: 400;
 }
 
 .badge {
@@ -65,32 +116,47 @@ page {
   align-items: center;
   white-space: nowrap;
   flex-shrink: 0;
+  padding: 6rpx 18rpx;
+  border-radius: 999rpx;
+  font-size: 20rpx;
+  font-weight: 600;
+  letter-spacing: 0.4rpx;
+  background: #2454d6;
+  color: #ffffff;
+}
+
+.badge-soft {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  flex-shrink: 0;
   padding: 6rpx 16rpx;
   border-radius: 999rpx;
-  font-size: 22rpx;
+  font-size: 21rpx;
   font-weight: 600;
-  background: #f3f0ff;
-  color: #6c5ce7;
+  background: rgba(36, 84, 214, 0.08);
+  color: #2454d6;
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #7c5cff, #6c5ce7);
+  background: #2454d6;
   color: #ffffff;
   border: none;
   border-radius: 999rpx;
-  font-size: 28rpx;
+  font-size: 27rpx;
   font-weight: 600;
   padding: 20rpx 32rpx;
   text-align: center;
 }
 
 .btn-secondary {
-  background: #ffffff;
-  color: #10b981;
-  border: 1px solid #10b981;
+  background: #f5f5f7;
+  color: #1d1d1f;
+  border: 1rpx solid rgba(0, 0, 0, 0.06);
   border-radius: 999rpx;
   font-size: 24rpx;
-  padding: 10rpx 26rpx;
+  font-weight: 600;
+  padding: 12rpx 26rpx;
   text-align: center;
 }
 </style>

@@ -34,8 +34,15 @@ def init_db() -> None:
             cols = [row[1] for row in conn.execute(text("PRAGMA table_info(user_profiles)")).fetchall()]
             if cols and "avatar_url" not in cols:
                 conn.execute(text("ALTER TABLE user_profiles ADD COLUMN avatar_url VARCHAR(512) DEFAULT ''"))
+            ex_cols = [row[1] for row in conn.execute(text("PRAGMA table_info(exercises)")).fetchall()]
+            if ex_cols and "images" not in ex_cols:
+                conn.execute(text("ALTER TABLE exercises ADD COLUMN images JSON DEFAULT '[]'"))
+            if ex_cols and "tempo" not in ex_cols:
+                conn.execute(text("ALTER TABLE exercises ADD COLUMN tempo VARCHAR(32) DEFAULT '3-1-1-0'"))
         elif engine.dialect.name == "postgresql":
             conn.execute(text("ALTER TABLE user_profiles ADD COLUMN IF NOT EXISTS avatar_url VARCHAR(512) DEFAULT ''"))
+            conn.execute(text("ALTER TABLE exercises ADD COLUMN IF NOT EXISTS images JSON DEFAULT '[]'"))
+            conn.execute(text("ALTER TABLE exercises ADD COLUMN IF NOT EXISTS tempo VARCHAR(32) DEFAULT '3-1-1-0'"))
 
 
 def get_db() -> Generator[Session, None, None]:

@@ -6,7 +6,7 @@
       <view class="field"><text class="label">近期运动习惯</text><input v-model="habits" class="inp" /></view>
       <view class="field"><text class="label">身体反馈 / 不适部位</text><input v-model="discomfort" class="inp" /></view>
       <view style="margin-top: 14rpx;">
-        <van-button type="primary" block round @click="fetchGear">生成朋友式科学装备建议</van-button>
+        <view class="btn-primary" @click="fetchGear">生成朋友式科学装备建议</view>
       </view>
     </view>
 
@@ -31,17 +31,13 @@
     <view class="card">
       <view class="card-title">8. AI 会员场景化转化弹窗（3 大高转化场景）</view>
       <view class="sub-text" style="margin-bottom: 16rpx;">点击下方任意场景，实时预览针对免费用户的转化弹窗效果</view>
-      <van-cell-group :border="false">
-        <van-cell
-          v-for="sc in scenes"
-          :key="sc.scene"
-          :title="sc.trigger_label"
-          :label="sc.badge"
-          value="预览"
-          is-link
-          @click="openPopup(sc)"
-        />
-      </van-cell-group>
+      <view v-for="sc in scenes" :key="sc.scene" class="scene-bento-row" @click="openPopup(sc)">
+        <view>
+          <view class="scene-bento-title">{{ sc.trigger_label }}</view>
+          <view class="sub-text">{{ sc.badge }}</view>
+        </view>
+        <text class="badge-soft">预览 ›</text>
+      </view>
     </view>
 
     <!-- Membership Conversion Modal -->
@@ -106,13 +102,15 @@ loadScenes()
 <style scoped lang="scss">
 .field { margin-bottom: 14rpx; }
 .label { display: block; font-size: 22rpx; color: #94a3b8; margin-bottom: 8rpx; }
-.inp { background: #0f172a; border: 1px solid rgba(148,163,184,0.25); border-radius: 12rpx; padding: 12rpx 14rpx; color: #fff; }
-.pitch-text { white-space: pre-wrap; color: #e2e8f0; font-size: 26rpx; line-height: 1.65; display: block; margin-bottom: 18rpx; }
-.prod-card { background: #0f172a; border: 1px solid rgba(16,185,129,0.25); border-radius: 16rpx; padding: 18rpx; margin-bottom: 14rpx; }
+.inp { background: #f5f5f7; border: 1rpx solid rgba(0,0,0,0.06); border-radius: 20rpx; padding: 14rpx 18rpx; color: #1d1d1f; }
+.pitch-text { white-space: pre-wrap; color: #1d1d1f; font-size: 26rpx; line-height: 1.65; display: block; margin-bottom: 18rpx; }
+.prod-card { background: #f5f5f7; border: 1rpx solid rgba(0,0,0,0.04); border-radius: 24rpx; padding: 20rpx; margin-bottom: 14rpx; }
 .row-between { display: flex; justify-content: space-between; align-items: center; }
-.prod-name { font-weight: 700; color: #f8fafc; font-size: 27rpx; }
-.prod-price { font-weight: 800; color: #fbbf24; font-size: 30rpx; }
-.buy-pill { background: #10b981; color: #fff; padding: 8rpx 20rpx; border-radius: 999rpx; font-size: 23rpx; font-weight: 600; }
+.prod-name { font-weight: 700; color: #1d1d1f; font-size: 27rpx; }
+.prod-price { font-weight: 800; color: #2454d6; font-size: 30rpx; }
+.buy-pill { background: #2454d6; color: #fff; padding: 8rpx 22rpx; border-radius: 999rpx; font-size: 23rpx; font-weight: 600; }
+.scene-bento-row { display: flex; justify-content: space-between; align-items: center; padding: 20rpx 0; border-top: 1rpx solid rgba(0,0,0,0.05); }
+.scene-bento-title { font-weight: 700; color: #1d1d1f; font-size: 26rpx; margin-bottom: 4rpx; }
 .scene-list { display: flex; flex-direction: column; gap: 14rpx; }
 .scene-btn { background: #0f172a; border-radius: 16rpx; padding: 18rpx 20rpx; display: flex; align-items: center; justify-content: space-between; gap: 12rpx; }
 .scene-label { flex: 1; font-weight: 600; color: #f1f5f9; font-size: 25rpx; }

@@ -65,9 +65,9 @@
       </view>
 
       <view style="margin-top: 24rpx;">
-        <van-button type="primary" block round @click="saveProfile">
+        <view class="btn-primary" @click="saveProfile">
           保存并重新测算科学方案
-        </van-button>
+        </view>
       </view>
     </view>
   </view>

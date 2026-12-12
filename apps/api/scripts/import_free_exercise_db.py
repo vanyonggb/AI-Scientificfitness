@@ -54,6 +54,10 @@ def import_from_github(limit: int = 120) -> int:
             )
             equip = (item.get("equipment") or "bodyweight").lower()
             scene = "home" if equip in ("body only", "dumbbell", "bands", "kettlebells") else "gym"
+            imgs = [
+                f"https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/{p}"
+                for p in (item.get("images") or [])
+            ]
             db.add(
                 Exercise(
                     code=code,
@@ -68,6 +72,8 @@ def import_from_github(limit: int = 120) -> int:
                     cues=(item.get("instructions") or [])[:4],
                     common_mistakes=[],
                     breathing="发力呼气，离心吸气",
+                    tempo="3-1-1-0",
+                    images=imgs,
                     contraindications=[],
                 )
             )

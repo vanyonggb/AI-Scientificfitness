@@ -336,15 +336,49 @@ def get_or_create_demo_user(db: Session) -> UserProfile:
     return user
 
 
+FREE_EXERCISE_DB_CDN = "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises"
+
+# Verified 2-frame (start 0.jpg + peak 1.jpg) open-source illustrations from yuhonas/free-exercise-db (Unlicense)
+EXERCISE_MEDIA_MAP: dict[str, tuple[list[str], str]] = {
+    "barbell_bench_press": (["Barbell_Bench_Press_-_Medium_Grip/0.jpg", "Barbell_Bench_Press_-_Medium_Grip/1.jpg"], "3-1-1-0"),
+    "dumbbell_incline_press": (["Incline_Dumbbell_Press/0.jpg", "Incline_Dumbbell_Press/1.jpg"], "3-1-1-0"),
+    "push_up": (["Pushups/0.jpg", "Pushups/1.jpg"], "2-1-1-0"),
+    "cable_chest_fly": (["Cable_Crossover/0.jpg", "Cable_Crossover/1.jpg"], "3-0-1-1"),
+    "lat_pulldown": (["Wide-Grip_Lat_Pulldown/0.jpg", "Wide-Grip_Lat_Pulldown/1.jpg"], "3-0-1-1"),
+    "dumbbell_single_arm_row": (["One-Arm_Dumbbell_Row/0.jpg", "One-Arm_Dumbbell_Row/1.jpg"], "2-1-1-1"),
+    "barbell_bent_over_row": (["Bent_Over_Barbell_Row/0.jpg", "Bent_Over_Barbell_Row/1.jpg"], "2-0-1-1"),
+    "dumbbell_overhead_press": (["Dumbbell_Shoulder_Press/0.jpg", "Dumbbell_Shoulder_Press/1.jpg"], "3-0-1-0"),
+    "dumbbell_lateral_raise": (["Side_Lateral_Raise/0.jpg", "Side_Lateral_Raise/1.jpg"], "3-0-1-1"),
+    "barbell_back_squat": (["Barbell_Squat/0.jpg", "Barbell_Squat/1.jpg"], "3-1-1-0"),
+    "goblet_squat": (["Goblet_Squat/0.jpg", "Goblet_Squat/1.jpg"], "3-1-1-0"),
+    "bulgarian_split_squat": (["Split_Squat_with_Dumbbells/0.jpg", "Split_Squat_with_Dumbbells/1.jpg"], "3-1-1-0"),
+    "romanian_deadlift": (["Romanian_Deadlift/0.jpg", "Romanian_Deadlift/1.jpg"], "3-1-1-0"),
+    "glute_bridge": (["Barbell_Glute_Bridge/0.jpg", "Barbell_Glute_Bridge/1.jpg"], "2-0-1-2"),
+    "dumbbell_bicep_curl": (["Dumbbell_Bicep_Curl/0.jpg", "Dumbbell_Bicep_Curl/1.jpg"], "3-0-1-1"),
+    "tricep_rope_pushdown": (["Triceps_Pushdown_-_Rope_Attachment/0.jpg", "Triceps_Pushdown_-_Rope_Attachment/1.jpg"], "2-0-1-1"),
+    "dumbbell_overhead_tricep_ext": (["Standing_Dumbbell_Triceps_Extension/0.jpg", "Standing_Dumbbell_Triceps_Extension/1.jpg"], "3-1-1-0"),
+    "plank": (["Plank/0.jpg", "Plank/1.jpg"], "等长静态保持"),
+    "mountain_climber": (["Mountain_Climbers/0.jpg", "Mountain_Climbers/1.jpg"], "高频交替控制"),
+}
+
+
 def seed_all(db: Session) -> None:
     """Idempotent seed for user, exercises, plan templates, metrics, and RAG KB."""
     user = get_or_create_demo_user(db)
 
-    # 1. Seed Exercises
-    existing_codes = {code for (code,) in db.query(Exercise.code).all()}
+    # 1. Seed Exercises & Backfill Open-Source Images/Tempo
+    existing_map = {ex.code: ex for ex in db.query(Exercise).all()}
     for item in SEED_EXERCISES:
-        if item["code"] not in existing_codes:
-            db.add(Exercise(**item))
+        rel_imgs, tempo = EXERCISE_MEDIA_MAP.get(item["code"], ([], "3-1-1-0"))
+        full_imgs = [f"{FREE_EXERCISE_DB_CDN}/{p}" for p in rel_imgs]
+        if item["code"] not in existing_map:
+            db.add(Exercise(**item, images=full_imgs, tempo=tempo))
+        else:
+            ex = existing_map[item["code"]]
+            if not ex.images and full_imgs:
+                ex.images = full_imgs
+            if not ex.tempo:
+                ex.tempo = tempo
     db.commit()
 
     ex_map = {ex.code: ex for ex in db.query(Exercise).all()}

@@ -65,9 +65,9 @@
         </view>
       </view>
       <view style="margin-top: 18rpx;">
-        <van-button type="primary" block round :loading="submitting" @click="createAndEnter">
-          导入并进入歌单选歌播放
-        </van-button>
+        <view class="btn-primary" @click="createAndEnter">
+          {{ submitting ? '正在导入...' : '导入并进入歌单选歌播放' }}
+        </view>
       </view>
     </view>
 
@@ -77,12 +77,8 @@
         <view class="card-title">修改歌单名称</view>
         <input v-model="renameTitle" placeholder="输入新的歌单名称" class="inp" style="margin-bottom: 20rpx;" />
         <view style="display: flex; gap: 16rpx;">
-          <view style="flex: 1;">
-            <van-button type="default" block round @click="renameTarget = null">取消</van-button>
-          </view>
-          <view style="flex: 1;">
-            <van-button type="primary" block round @click="submitRename">保存改名</van-button>
-          </view>
+          <view class="btn-secondary" style="flex: 1; padding: 18rpx 0;" @click="renameTarget = null">取消</view>
+          <view class="btn-primary" style="flex: 1; padding: 18rpx 0;" @click="submitRename">保存改名</view>
         </view>
       </view>
     </view>
@@ -289,10 +285,11 @@ async function createAndEnter() {
 .pl-cover {
   width: 96rpx;
   height: 96rpx;
-  border-radius: 20rpx;
-  background: linear-gradient(135deg, #7c5cff, #6c5ce7);
-  color: #ffffff;
-  font-size: 44rpx;
+  border-radius: 26rpx;
+  background: #f5f5f7;
+  border: 1rpx solid rgba(0, 0, 0, 0.05);
+  color: #2454d6;
+  font-size: 40rpx;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -353,7 +350,7 @@ async function createAndEnter() {
   width: 60rpx;
   height: 60rpx;
   border-radius: 50%;
-  background: #6c5ce7;
+  background: #2454d6;
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -378,9 +375,9 @@ async function createAndEnter() {
   font-size: 23rpx;
 }
 .chip-on {
-  background: #f3f0ff;
-  color: #6c5ce7;
-  border: 1px solid #6c5ce7;
+  background: #2454d6;
+  color: #ffffff;
+  border: 1rpx solid #2454d6;
   font-weight: 600;
 }
 .inp {

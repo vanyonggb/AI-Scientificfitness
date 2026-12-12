@@ -27,6 +27,9 @@ def test_workout_session_pr_and_analytics():
         exercises = client.get("/api/v1/exercises").json()
         assert len(exercises) >= 15
         ex_id = exercises[0]["id"]
+        detail = client.get(f"/api/v1/exercises/{ex_id}").json()
+        assert len(detail["images"]) == 2
+        assert detail["images"][0].startswith("https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db")
 
         sess = client.post("/api/v1/sessions/start", json={"title": "上肢力量测试"}).json()
         prev = client.get(f"/api/v1/exercises/{ex_id}/last-performance").json()

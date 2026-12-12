@@ -89,6 +89,8 @@ class ExerciseOut(BaseModel):
     cues: list[str]
     common_mistakes: list[str]
     breathing: str
+    tempo: str = "3-1-1-0"
+    images: list[str] = []
     contraindications: list[str]
     is_custom: bool
 

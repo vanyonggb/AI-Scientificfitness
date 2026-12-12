@@ -203,12 +203,12 @@ async function importDraft(draft: any) {
   gap: 12rpx;
 }
 .prompt-chip {
-  background: #f3f0ff;
-  border: 1px solid #ddd6fe;
-  color: #6c5ce7;
-  padding: 10rpx 18rpx;
-  border-radius: 16rpx;
-  font-size: 24rpx;
+  background: #f5f5f7;
+  border: 1rpx solid rgba(0, 0, 0, 0.05);
+  color: #1d1d1f;
+  padding: 12rpx 20rpx;
+  border-radius: 999rpx;
+  font-size: 23rpx;
   font-weight: 500;
 }
 .chat-list {
@@ -217,12 +217,13 @@ async function importDraft(draft: any) {
   gap: 20rpx;
 }
 .msg-card {
-  border-radius: 24rpx;
-  padding: 24rpx;
-  box-shadow: 0 6rpx 20rpx rgba(15, 23, 42, 0.04);
+  border-radius: 36rpx;
+  padding: 26rpx;
+  border: 1rpx solid rgba(0, 0, 0, 0.04);
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.03);
 }
 .msg-user {
-  background: linear-gradient(135deg, #7c5cff, #6c5ce7);
+  background: #2454d6;
   color: #ffffff;
   align-self: flex-end;
   max-width: 86%;
@@ -233,26 +234,25 @@ async function importDraft(draft: any) {
 }
 .msg-ai {
   background: #ffffff;
-  border: 1px solid #ede9fe;
 }
 .msg-role {
   font-size: 22rpx;
-  color: #6b7280;
+  color: #86868b;
   margin-bottom: 10rpx;
   display: flex;
   align-items: center;
   gap: 12rpx;
 }
 .mode-tag {
-  background: #ecfdf5;
-  color: #10b981;
+  background: rgba(36, 84, 214, 0.08);
+  color: #2454d6;
   padding: 2rpx 12rpx;
   border-radius: 999rpx;
   font-weight: 600;
 }
 .msg-text {
   white-space: pre-wrap;
-  color: #1f2937;
+  color: #1d1d1f;
   font-size: 27rpx;
 }
 .tool-row {
@@ -263,41 +263,43 @@ async function importDraft(draft: any) {
 }
 .tool-pill {
   font-size: 20rpx;
-  padding: 4rpx 12rpx;
+  padding: 4rpx 14rpx;
   border-radius: 999rpx;
-  background: #fef3c7;
-  color: #b45309;
+  background: #f5f5f7;
+  color: #1d1d1f;
+  font-weight: 500;
 }
 .plan-draft-box {
   margin-top: 18rpx;
-  background: #f5f3ff;
-  border: 1px solid #ddd6fe;
-  border-radius: 18rpx;
-  padding: 20rpx;
+  background: #f5f5f7;
+  border: 1rpx solid rgba(0, 0, 0, 0.05);
+  border-radius: 28rpx;
+  padding: 22rpx;
 }
 .draft-title {
   font-weight: 700;
-  color: #6c5ce7;
+  color: #1d1d1f;
   margin-bottom: 6rpx;
 }
 .citation-box {
   margin-top: 18rpx;
   padding-top: 14rpx;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1rpx solid rgba(0, 0, 0, 0.06);
 }
 .citation-head {
   font-size: 22rpx;
-  color: #6c5ce7;
+  color: #2454d6;
   font-weight: 600;
   margin-bottom: 8rpx;
 }
 .citation-item {
   font-size: 22rpx;
-  color: #4b5563;
+  color: #86868b;
   margin-bottom: 4rpx;
 }
 .citation-title {
   font-weight: 600;
+  color: #1d1d1f;
 }
 .input-dock {
   position: fixed;
@@ -305,8 +307,8 @@ async function importDraft(draft: any) {
   right: 0;
   bottom: var(--window-bottom, 0px);
   z-index: 20;
-  background: #ffffff;
-  border-top: 1px solid #e5e7eb;
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 1rpx solid rgba(0, 0, 0, 0.06);
   padding: 16rpx 24rpx 20rpx;
   display: flex;
   gap: 16rpx;
@@ -314,16 +316,16 @@ async function importDraft(draft: any) {
 }
 .chat-input {
   flex: 1;
-  background: #f3f4f6;
+  background: #f5f5f7;
   border-radius: 999rpx;
   padding: 16rpx 24rpx;
-  color: #1f2937;
+  color: #1d1d1f;
   font-size: 26rpx;
 }
 .send-btn {
-  background: #6c5ce7;
+  background: #2454d6;
   color: #ffffff;
-  font-weight: 700;
+  font-weight: 600;
   padding: 16rpx 28rpx;
   border-radius: 999rpx;
   font-size: 26rpx;

@@ -65,7 +65,7 @@
         <input v-model="trackForm.title" placeholder="歌曲名称" class="inp" style="margin-bottom: 12rpx;" />
         <input v-model="trackForm.artist" placeholder="歌手（选填）" class="inp" style="margin-bottom: 12rpx;" />
         <input v-model="trackForm.audio_url" placeholder="https://.../song.mp3" class="inp" style="margin-bottom: 18rpx;" />
-        <van-button type="primary" block round @click="submitTrackUrl">添加到歌单</van-button>
+        <view class="btn-primary" @click="submitTrackUrl">添加到歌单</view>
       </view>
     </view>
 
@@ -229,10 +229,12 @@ async function removeTrack(id: number) {
   padding-bottom: 200rpx;
 }
 .hero-card {
-  background: linear-gradient(145deg, #6c5ce7, #4c1d95);
-  border-radius: 28rpx;
-  padding: 28rpx;
-  color: #ffffff;
+  background: #ffffff;
+  border: 1rpx solid rgba(0, 0, 0, 0.04);
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.03);
+  border-radius: 44rpx;
+  padding: 32rpx;
+  color: #1d1d1f;
   margin-bottom: 24rpx;
 }
 .hero-top {
@@ -242,14 +244,15 @@ async function removeTrack(id: number) {
   margin-bottom: 24rpx;
 }
 .cover-box {
-  width: 130rpx;
-  height: 130rpx;
-  border-radius: 24rpx;
-  background: rgba(255, 255, 255, 0.16);
+  width: 124rpx;
+  height: 124rpx;
+  border-radius: 30rpx;
+  background: #f5f5f7;
+  color: #2454d6;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 62rpx;
+  font-size: 54rpx;
   flex-shrink: 0;
 }
 .hero-meta {
@@ -262,18 +265,21 @@ async function removeTrack(id: number) {
 }
 .hero-tag {
   font-size: 20rpx;
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(36, 84, 214, 0.08);
+  color: #2454d6;
+  font-weight: 600;
   padding: 4rpx 14rpx;
   border-radius: 999rpx;
 }
 .hero-title {
-  font-size: 34rpx;
-  font-weight: 800;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1d1d1f;
   line-height: 1.3;
 }
 .hero-sub {
   font-size: 23rpx;
-  opacity: 0.85;
+  color: #86868b;
   margin-top: 6rpx;
 }
 .hero-actions {
@@ -287,11 +293,12 @@ async function removeTrack(id: number) {
   border-radius: 999rpx;
   font-size: 23rpx;
   font-weight: 600;
-  background: rgba(255, 255, 255, 0.18);
-  color: #ffffff;
+  background: #f5f5f7;
+  color: #1d1d1f;
 }
 .hero-btn.main {
-  background: #10b981;
+  background: #2454d6;
+  color: #ffffff;
 }
 .list-head {
   display: flex;

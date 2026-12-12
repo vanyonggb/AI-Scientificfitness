@@ -58,6 +58,8 @@ class Exercise(Base):
     cues: Mapped[list[str]] = mapped_column(JSON, default=list)
     common_mistakes: Mapped[list[str]] = mapped_column(JSON, default=list)
     breathing: Mapped[str] = mapped_column(String(128), default="发力呼气，离心吸气")
+    tempo: Mapped[str] = mapped_column(String(32), default="3-1-1-0")  # Eccentric-Pause-Concentric-Top
+    images: Mapped[list[str]] = mapped_column(JSON, default=list)
     contraindications: Mapped[list[str]] = mapped_column(JSON, default=list)  # e.g. ["shoulder", "lower_back"]
     is_custom: Mapped[bool] = mapped_column(Boolean, default=False)
 

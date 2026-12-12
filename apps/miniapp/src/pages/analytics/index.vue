@@ -45,18 +45,16 @@
       <view class="card-title">体重趋势与 7 日移动平均线 (MA7)</view>
       <view class="weight-input-row">
         <input v-model.number="todayWeight" type="digit" placeholder="输入今日体重 (kg)" class="w-input" />
-        <van-button type="primary" size="small" round @click="logWeight">记录</van-button>
+        <view class="log-pill" @click="logWeight">记录</view>
       </view>
 
-      <van-cell-group :border="false">
-        <van-cell
-          v-for="pt in (overview?.weight_trend || []).slice(-7).reverse()"
-          :key="pt.date"
-          :title="pt.date"
-          :label="`MA7 均线: ${Number(pt.ma7_kg).toFixed(2)} kg`"
-          :value="`${Number(pt.weight_kg).toFixed(1)} kg`"
-        />
-      </van-cell-group>
+      <view v-for="pt in (overview?.weight_trend || []).slice(-7).reverse()" :key="pt.date" class="w-row">
+        <view>
+          <view class="w-date">{{ pt.date }}</view>
+          <view class="sub-text">MA7 均线: {{ Number(pt.ma7_kg).toFixed(2) }} kg</view>
+        </view>
+        <text class="w-val">{{ Number(pt.weight_kg).toFixed(1) }} kg</text>
+      </view>
     </view>
   </view>
 </template>
@@ -131,12 +129,13 @@ async function logWeight() {
   padding: 22rpx 12rpx;
 }
 .kpi-num {
-  font-size: 40rpx;
-  font-weight: 800;
-  color: #6c5ce7;
+  font-size: 46rpx;
+  font-weight: 700;
+  color: #1d1d1f;
+  font-variant-numeric: tabular-nums;
 }
 .kpi-num.pr {
-  color: #10b981;
+  color: #2454d6;
 }
 .muscle-row {
   margin-bottom: 18rpx;
@@ -176,9 +175,35 @@ async function logWeight() {
 }
 .w-input {
   flex: 1;
-  background: #f3f4f6;
+  background: #f5f5f7;
   border-radius: 999rpx;
   padding: 14rpx 24rpx;
-  color: #1f2937;
+  color: #1d1d1f;
+}
+.log-pill {
+  background: #2454d6;
+  color: #ffffff;
+  font-size: 24rpx;
+  font-weight: 600;
+  padding: 14rpx 30rpx;
+  border-radius: 999rpx;
+}
+.w-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18rpx 0;
+  border-top: 1rpx solid rgba(0, 0, 0, 0.05);
+}
+.w-date {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1d1d1f;
+}
+.w-val {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #2454d6;
+  font-variant-numeric: tabular-nums;
 }
 </style>

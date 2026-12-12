@@ -49,6 +49,7 @@ export const api = {
     const qs = parts.join('&')
     return request(`/api/v1/exercises${qs ? `?${qs}` : ''}`, 'GET')
   },
+  getExerciseDetail: (id: number) => request(`/api/v1/exercises/${id}`, 'GET'),
 
   listPlans: (scene?: string) => request(`/api/v1/plans${scene ? `?scene=${scene}` : ''}`, 'GET'),
   createPlan: (payload: any) => request('/api/v1/plans', 'POST', payload),

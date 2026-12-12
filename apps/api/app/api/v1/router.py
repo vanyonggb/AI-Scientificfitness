@@ -104,6 +104,14 @@ def list_exercises(
     return q.order_by(Exercise.primary_muscle, Exercise.id).all()
 
 
+@router.get("/exercises/{exercise_id}", response_model=ExerciseOut, tags=["Exercises"])
+def get_exercise_detail(exercise_id: int, db: Session = Depends(get_db)):
+    ex = db.query(Exercise).filter(Exercise.id == exercise_id).first()
+    if not ex:
+        raise HTTPException(status_code=404, detail="Exercise not found")
+    return ex
+
+
 @router.post("/exercises", response_model=ExerciseOut, tags=["Exercises"])
 def create_exercise(payload: ExerciseCreate, db: Session = Depends(get_db)):
     code = f"custom_{int(datetime.now(timezone.utc).timestamp() * 1000)}"
